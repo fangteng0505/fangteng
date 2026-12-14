@@ -1,0 +1,9 @@
+# synthetic input, not hardware measurements
+ms,raw,mv
+4294967196,0,0
+0,1024,825
+100,2048,1650
+bad frame
+200,3072,2475
+300,4095,3300
+20,2048,1650
