@@ -1,3 +1,4 @@
+#include "extensions.h"
 #include "signal_tools.h"
 #include <stdio.h>
 
@@ -43,6 +44,17 @@ int main(void) {
     for (unsigned i = 1; i <= 4095; ++i) {
         CHECK(to_mv(i, 3300) >= to_mv(i - 1, 3300));
         CHECK(to_mv(i, 1000) <= 1000);
+    }
+    CHECK(crc16((const uint8_t *)"123456789", 9) == 0x29b1u);
+    CHECK(crc16(NULL, 0) == 0xffffu);
+    Pid loop = {0};
+    int32_t q = 0;
+    for (unsigned i = 0; i < 600; ++i) {
+        uint16_t target = i < 300 ? 650 : 200;
+        uint16_t u = pid_step(&loop, target, (uint16_t)((q + 128) / 256));
+        CHECK(u <= 1000 && loop.integral >= 0 && loop.integral <= 8000);
+        q += (u * 256 - q) / 10;
+        if (i == 299 || i == 599) CHECK(q / 256 >= target - 2 && q / 256 <= target + 2);
     }
     printf("%u checks passed\n", checks);
     return 0;

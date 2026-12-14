@@ -30,9 +30,15 @@ void board_init(void) {
     mode_a(5, 1); /* LD2 */
     REG(GPIO_C, 0) &= ~(3u << 26);
     REG(GPIO_C, 0x0c) = (REG(GPIO_C, 0x0c) & ~(3u << 26)) | (2u << 26);
+    /* Disable the UCPD dead-battery pull-downs for GPIO use. */
+    APB1EN |= BIT(28);
+    (void)APB1EN;
+    REG(0x40007000u, 0x08) |= BIT(14);
+#ifndef LAB_RTOS
     REG(0xe000e010u, 4) = 16000u - 1u;  /* SysTick reload */
     REG(0xe000e010u, 8) = 0;
     REG(0xe000e010u, 0) = 7;            /* core clock, IRQ, enable */
+#endif
 }
 
 void led_set(bool on) { REG(GPIO_A, 0x18) = on ? BIT(5) : BIT(21); }
@@ -165,7 +171,7 @@ bool adc_read(uint16_t *out) {
     return true;
 }
 
-void fault(const char *message) {
+_Noreturn void fault(const char *message) {
     serial_write(message);
     serial_write("\r\n");
     for (;;) led_set((millis() / 100u) & 1u);

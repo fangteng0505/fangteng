@@ -7,3 +7,10 @@ __pycache__/
 /capture*.csv
 /calibration.h
 .DS_Store
+/firmware/keil/*.uvprojx
+/firmware/keil/*.uvoptx
+/firmware/keil/*.uvguix.*
+/firmware/keil/DebugConfig/
+/firmware/cubemx/*
+!/firmware/cubemx/G474Base.ioc
+*.asv

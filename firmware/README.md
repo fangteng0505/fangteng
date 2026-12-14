@@ -9,7 +9,7 @@
 1. 确认板型和跳线，先备份板上需要保留的程序。烧录会覆盖现有固件。
 2. 用数据线连接 ST-LINK USB。在 STM32CubeProgrammer 选择 ST-LINK 和 SWD，连接目标板。
 3. 选择 `firmware/build/01_blink.bin`，起始地址设为 `0x08000000`，启用写入后校验。写入后复位，在板载用户 LED 上应看到 1 秒一个完整周期。
-4. 更换实验时选择对应编号的文件并重新复位。ELF 已包含地址。Keil 用户可把 BIN 交给 CubeProgrammer 烧录，本项目不依赖 µVision 工程。
+4. 更换实验时选择对应编号的文件并重新复位。ELF 已包含地址。Keil 用户可把 BIN 交给 CubeProgrammer 烧录，也可以运行 `python firmware/keil/project.py` 生成 19 个独立的 µVision 5 工程，详见[工具链说明](../docs/toolchains.md)。
 
 ## 2. 板上资源
 

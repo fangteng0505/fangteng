@@ -1,0 +1,11 @@
+LR_FLASH 0x08000000 0x00080000 {
+    ER_FLASH 0x08000000 0x00080000 {
+        startup.o (.vectors, +First)
+        *(InRoot$$Sections)
+        .ANY (+RO)
+    }
+    RW_SRAM 0x20000000 0x00013800 {
+        .ANY (+RW +ZI)
+    }
+    ARM_LIB_STACK 0x20014000 EMPTY -0x800 { }
+}

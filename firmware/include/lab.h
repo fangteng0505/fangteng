@@ -23,6 +23,9 @@ void pwm_write(uint16_t permille);
 bool adc_begin(void);
 bool adc_read(uint16_t *out);
 uint16_t adc_or_stop(void);
-void fault(const char *message);
+void TIM2_IRQHandler(void);
+void SysTick_Handler(void);
+void EXTI15_10_IRQHandler(void);
+_Noreturn void fault(const char *message);
 
 #endif
