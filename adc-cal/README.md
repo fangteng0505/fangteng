@@ -25,4 +25,4 @@ python -m unittest discover -s adc-cal
 uint16_t corrected = adc_correct_mv(measured);
 ```
 
-生成的头文件采用 64 位整数中间值。某些裸机工具链需要链接编译器运行库以支持 64 位除法。默认八个实验无需该头文件。合成示例应得到 gain_ppm=1010000、offset_uv=-4000，输入 1500 时输出 1511 mV。
+生成的头文件采用 64 位整数中间值。某些裸机工具链需要链接编译器运行库以支持 64 位除法。本仓库的固件默认不依赖该头文件。合成示例应得到 gain_ppm=1010000、offset_uv=-4000，输入 1500 时输出 1511 mV。

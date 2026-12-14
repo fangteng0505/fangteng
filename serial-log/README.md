@@ -1,5 +1,7 @@
 # Serial Log · 串口采集与回放
 
+[实时波形窗口和 CSV 导出](../docs/quickstart.md)支持单通道、八通道和 PID 格式。以下 logger.py 命令仅处理三列单通道帧。
+
 Capture integer CSV telemetry, recover from broken lines and track time across a 32-bit millisecond rollover. Python 3.9+.
 
 在仓库根目录运行。回放只依赖 Python 标准库，连接串口时才需要 pyserial。
