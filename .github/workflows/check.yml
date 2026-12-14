@@ -5,6 +5,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -15,13 +16,41 @@ jobs:
       - run: python -m pip install ziglang==0.13.0 unicorn==2.1.4
       - run: python -m unittest discover -s serial-log -v
       - run: python -m unittest discover -s adc-cal -v
-      - name: Build and check Cortex-M4 images
+      - name: Build 20 images and verify the lab package
         run: |
           export ZIG="$(python -c 'import ziglang, pathlib; print(pathlib.Path(ziglang.__file__).parent / "zig")')"
-          python firmware/build.py
+          python firmware/rtos/fetch.py
+          python firmware/build.py --rtos
           python firmware/tests/smoke.py -v
+          python firmware/keil/project.py
+          python tools/check.py
       - uses: actions/upload-artifact@v4
         with:
           name: nucleo-g474re-binaries
-          path: firmware/build/*.bin
+          path: firmware/build/NUCLEO-G474RE-BIN.zip
           if-no-files-found: error
+
+  preview:
+    needs: verify
+    if: >-
+      github.event_name == 'push' && github.repository == 'fangteng0505/fangteng' &&
+      github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'release: v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nucleo-g474re-binaries
+      - name: Publish tested preview at the exact verified revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          [[ "$MESSAGE" =~ ^release:\ (v[0-9]+\.[0-9]+\.[0-9]+-beta\.[0-9]+)$ ]] || exit 1
+          tag="${BASH_REMATCH[1]}"
+          gh release create "$tag" NUCLEO-G474RE-BIN.zip \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "STM32G4 Labs $tag" \
+            --notes "20 firmware images for NUCLEO-G474RE. Includes DMA8, SSD1306, PID simulation and a FreeRTOS queue. Host and emulator checks only. Physical board validation pending. Back up the device and flash one BIN at 0x08000000. See CHANGELOG.md and docs/quickstart.md for setup."

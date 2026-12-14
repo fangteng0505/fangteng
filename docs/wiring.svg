@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="482" viewBox="0 0 1000 482" role="img" aria-label="NUCLEO-G474RE wiring. A0 potentiometer and 3.3 V I2C SSD1306">
+<rect width="1000" height="482" rx="14" fill="#f4f8fb"/>
+<g font-family="Arial,sans-serif" fill="#122d45" font-size="19">
+<text x="36" y="49" font-weight="bold" font-size="25">NUCLEO-G474RE   /   Signal connections</text>
+<text x="36" y="79" fill="#496177" font-size="16">Logical wiring only. Check the silkscreen on your board before connecting.</text>
+<rect x="344" y="117" width="314" height="299" rx="14" fill="#16344a"/>
+<rect x="810" y="151" width="160" height="230" rx="12" fill="#dceaf5" stroke="#92aec2"/>
+<text x="889" y="135" text-anchor="middle" font-weight="bold">SSD1306</text>
+<text x="889" y="408" text-anchor="middle" font-size="16">128 × 64 · 0x3C</text>
+<text x="41" y="136" font-weight="bold">10 kΩ potentiometer</text>
+<g stroke-width="4" fill="none" stroke-linejoin="round">
+<path d="M344 178H109V215 M658 178H810" stroke="#ce493d"/>
+<path d="M109 215l-11 7 22 12-22 12 22 12-22 12 22 12-22 12 22 12-11 7" stroke="#16344a"/>
+<path d="M109 313V354H344 M658 354H810" stroke="#3c5367"/>
+<path d="M344 264H131m14-9-14 9 14 9" stroke="#087d64"/>
+<path d="M658 236H810" stroke="#3869b9"/>
+<path d="M658 295H810" stroke="#8751b2"/>
+</g>
+<text x="178" y="248" fill="#087d64">Wiper</text>
+<g fill="#f5fcff">
+<text x="365" y="184">3V3</text><text x="365" y="270">PA0 / A0</text><text x="365" y="360">GND</text>
+<g text-anchor="end"><text x="636" y="184">3V3</text><text x="636" y="242">PB8 / D15</text><text x="636" y="301">PB9 / D14</text><text x="636" y="360">GND</text></g>
+<text x="501" y="396" text-anchor="middle" font-size="15" fill="#96e2ce">ST-LINK USB   ·   115200 8N1</text>
+</g>
+<text x="835" y="184">VCC</text><text x="835" y="242">SCL</text><text x="835" y="301">SDA</text><text x="835" y="360">GND</text>
+<text x="36" y="456" font-size="17">Lab 06 uses the left side only. Lab 13 adds the display. Pull both I²C lines up to 3.3 V.</text>
+</g></svg>

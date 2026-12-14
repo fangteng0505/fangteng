@@ -1,0 +1,40 @@
+name: Bug report / 故障报告
+description: Reproduce a firmware or tool problem / 复现固件或工具问题
+title: "[Bug] "
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Lab or tool / 实验编号或工具
+      placeholder: "12_dma8, serial-log/scope.py"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version, toolchain and board / 版本、编译器及板型
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment / 运行环境
+      options:
+        - Hardware / 实机
+        - Emulator / 仿真
+        - Host / 电脑
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Wiring, inputs and steps / 接线、输入、复现步骤
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and observed results / 预期和实际结果
+      description: Remove personal information from logs.
+    validations:
+      required: true
