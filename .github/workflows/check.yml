@@ -1,0 +1,27 @@
+name: Check STM32G4 labs
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install ziglang==0.13.0 unicorn==2.1.4
+      - run: python -m unittest discover -s serial-log -v
+      - run: python -m unittest discover -s adc-cal -v
+      - name: Build and check Cortex-M4 images
+        run: |
+          export ZIG="$(python -c 'import ziglang, pathlib; print(pathlib.Path(ziglang.__file__).parent / "zig")')"
+          python firmware/build.py
+          python firmware/tests/smoke.py -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nucleo-g474re-binaries
+          path: firmware/build/*.bin
+          if-no-files-found: error
