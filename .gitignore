@@ -1,0 +1,9 @@
+build/
+__pycache__/
+*.py[cod]
+.venv/
+.vscode/
+*.log
+/capture*.csv
+/calibration.h
+.DS_Store
